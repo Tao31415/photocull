@@ -1,0 +1,75 @@
+[project]
+name = "photocull"
+version = "0.1.0"
+description = "Fast, explainable photo culling CLI: scores technical and aesthetic quality and emits metadata-rich JSON."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Tao" }]
+keywords = ["photography", "culling", "image-quality", "exif", "cli"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics :: Viewers",
+]
+
+dependencies = [
+  "pillow>=10.4",
+  "numpy>=1.26",
+  "pillow-heif>=1.9.0",
+  "opencv-python-headless>=5.1.0.95",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+build = [
+  "nuitka>=2.4",
+  "ordered-set",
+  "zstandard",
+]
+
+[project.scripts]
+photocull = "photocull.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Tao31415/photocull"
+Issues = "https://github.com/Tao31415/photocull/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photocull"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "PERF", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
